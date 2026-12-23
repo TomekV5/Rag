@@ -1,7 +1,6 @@
 """СТЪПКА 2: RAG чатбот.
 
-    python chatbot.py          уеб интерфейс (Gradio)
-    python chatbot.py --cli    в терминала
+    python chatbot.py
 """
 import re
 import sys
@@ -56,7 +55,6 @@ def retrieve(query):
 
 
 def message_text(content):
-    """В Gradio 6 съдържанието е списък от блокове, а в терминала - низ."""
     if isinstance(content, list):
         content = " ".join(block.get("text", "") for block in content
                            if isinstance(block, dict))
@@ -107,19 +105,7 @@ def run_cli():
         history += [{"role": "user", "content": question},
                     {"role": "assistant", "content": answer}]
 
-
-def run_web():
-    import gradio as gr
-    gr.ChatInterface(
-        chat,
-        title="Prompt Engineering RAG Chatbot",
-        examples=["Какво е Chain-of-Thought prompting?",
-                  "Каква е разликата между zero-shot и few-shot?",
-                  "How does ReAct work?"],
-    ).launch()
-
-
 if __name__ == "__main__":
     if get_collection().count() == 0:
         sys.exit("Базата е празна. Първо пуснете: python ingest.py")
-    run_cli() if "--cli" in sys.argv else run_web()
+    run_cli()

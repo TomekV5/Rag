@@ -15,9 +15,9 @@ MIN_TO_SUMMARIZE = 500   # по-кратките текстове не се об
 
 # --- Модели ---
 EMBED_MODEL = "intfloat/multilingual-e5-small"      # малък, многоезичен, безплатен
-LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama")  # "ollama" (локално) или "openai"
+LLM_PROVIDER = os.getenv("LLM_PROVIDER", "ollama")  # "ollama"
 LLM_MODEL = os.getenv("LLM_MODEL", "qwen3.5:4b")
-NUM_CTX = 16384          # контекстен прозорец (само за Ollama)
+NUM_CTX = 16384          # контекстен прозорец
 
 # --- Търсене ---
 TOP_K = 5                # колко пасажа подаваме на LLM

@@ -24,27 +24,17 @@ pip install -r requirements.txt
 
 ## 2. Езиков модел
 
-**Вариант А – локално с Ollama (безплатно, по подразбиране):**
+**Локално с Ollama:**
 ```bash
-ollama pull qwen3.5:4b        # по-мощен компютър: qwen3.5:9b
-export OLLAMA_CONTEXT_LENGTH=16384   # по желание
+ollama pull qwen3.5:4b
 ```
-
-**Вариант Б – OpenAI:**
-```bash
-export LLM_PROVIDER=openai
-export OPENAI_API_KEY=sk-...
-export LLM_MODEL=<модел, до който имате достъп>
-```
-
 ## 3. Индексиране и чат
 
 ```bash
 python ingest.py --langs en --limit 20   # бърз тест
 python ingest.py --langs en              # само английски (препоръчително)
 python ingest.py                         # всички езици - може да отнеме часове
-python chatbot.py                        # уеб интерфейс (http://127.0.0.1:7860)
-python chatbot.py --cli                  # в терминала
+python chatbot.py                       
 ```
 
 Индексирането е възобновяемо: при прекъсване пуснете `ingest.py` отново –
@@ -58,5 +48,5 @@ python chatbot.py --cli                  # в терминала
 | `loaders.py`   | Текст от `.md`/`.mdx`/`.ipynb`; OCR за `.png` и `.pdf` (pdf2image + Tesseract) |
 | `ingest.py`    | Chunking → chunked summarization → embeddings → ChromaDB           |
 | `store.py`     | Embedding модел и векторна база                                    |
-| `llm.py`       | Връзка с Ollama / OpenAI                                           |
+| `llm.py`       | Връзка с Ollama                                                    |
 | `chatbot.py`   | Самият RAG чатбот                                                  |
